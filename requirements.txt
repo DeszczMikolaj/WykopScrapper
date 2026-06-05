@@ -1,0 +1,21 @@
+# requirements.txt — Zależności projektu Wykop Corpus Crawler
+# Python 3.11+
+# Instalacja: pip install -r requirements.txt
+
+# ── HTTP Client ───────────────────────────────────────────────
+httpx>=0.27.0           # Asynchroniczny klient HTTP (httpx[asyncio])
+
+# ── Modele danych ─────────────────────────────────────────────
+pydantic>=2.7.0         # Walidacja danych i modele
+pydantic-settings>=2.3.0  # Ładowanie konfiguracji z .env
+
+# ── Retry / Resilience ────────────────────────────────────────
+tenacity>=8.3.0         # Retry z exponential backoff
+
+# ── Formaty wyjściowe ─────────────────────────────────────────
+pyarrow>=16.0.0         # Apache Parquet (zapis + odczyt)
+pandas>=2.2.0           # Analiza danych (opcjonalne, do eksploracji)
+
+# ── Opcjonalne (analiza offline) ─────────────────────────────
+# fastparquet>=2024.5.0  # Alternatywny silnik Parquet
+# pybloom-live>=4.0.0   # BloomFilter dla >10M wpisów (zamiast set)
