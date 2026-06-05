@@ -40,8 +40,8 @@ class WykopConfig(BaseSettings):
     )
 
     # ── Paginacja ──────────────────────────────────────────────────────────────
-    # Maksymalna liczba wpisów na stronę (API Wykop zwraca max ~25)
-    page_limit: int = Field(default=25, alias="WYKOP_PAGE_LIMIT")
+    # Maksymalna liczba wpisów na stronę (API Wykop zwraca max ~50)
+    page_limit: int = Field(default=50, alias="WYKOP_PAGE_LIMIT")
 
     # ── Kontrola przepustowości (rate limiting) ────────────────────────────────
     # Opóźnienie między żądaniami w sekundach (ostrożne podejście: 0.5s)

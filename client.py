@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 import time
 from typing import Optional
 
@@ -357,14 +358,14 @@ class WykopClient:
         if not response.pagination:
             raise WykopApiError("Brak metadanych paginacji w odpowiedzi API")
 
-        total_pages = response.pagination.total_pages
         total = response.pagination.total
+        total_pages = math.ceil(response.pagination.total / response.pagination.per_page)
 
         logger.info(
             "Łącznie %d wpisów na %d stronach (%.0f wpisów/stronę).",
             total,
             total_pages,
-            total / total_pages if total_pages > 0 else 0,
+            response.pagination.per_page,
         )
 
         return total_pages, total
